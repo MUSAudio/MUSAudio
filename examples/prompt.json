@@ -1,0 +1,19 @@
+{
+  "scene_text": "A small indoor room with two moving sound sources.",
+  "sources": [
+    {
+      "text": "A speaker moves slowly from the front-left to the front-right.",
+      "waypoints": [
+        {"time": 0.0, "azimuth": -45.0, "elevation": 0.0, "distance": 1.5},
+        {"time": 4.0, "azimuth": 45.0, "elevation": 0.0, "distance": 1.5}
+      ]
+    },
+    {
+      "text": "A bell stays behind the listener.",
+      "waypoints": [
+        {"time": 0.0, "azimuth": 180.0, "elevation": 0.0, "distance": 2.0},
+        {"time": 4.0, "azimuth": 180.0, "elevation": 0.0, "distance": 2.0}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+# Stage 2 DACVAE-FOA latent multi-source spatialization.
+# Keeps the original stage2_vae_multi.yaml untouched.
+
+# ── Model ──────────────────────────────────────────────────────────────────────
+foa_latent_dim: 128            # DACVAE VAEBottleneck mean dim / codebook_dim
+mono_latent_dim: 128           # pre-extracted W-channel mono DACVAE latent dim
+text_dim: 1024
+hidden_dim: 512
+depth: 18
+fused_depth: 12
+num_heads: 16
+mlp_ratio: 4.0
+chunk_size: 16
+latent_seq_len: 1024           # 40 s × 25 Hz, padded to chunk_size=16
+pos_fourier_freqs: 8
+
+# Multi-source specific
+n_max_sources: 3
+k_max_waypoints: 128
+max_src_text_len: 128
+max_scene_text_len: 256
+
+# ── DACVAE-FOA / audio ────────────────────────────────────────────────────────
+vae_backend: dacvae_foa
+dacvae_foa_config: hf_checkpoints/foa_dacvae/config.yaml
+dacvae_foa_init_ckpt: hf_checkpoints/mono_dacvae/weights.pth
+foa_vae_ckpt: hf_checkpoints/foa_dacvae/G_240000.pth
+mono_latent_manifest: null
+audio_sample_rate: 48000
+foa_latent_hz: 25.0            # 48000 / DACVAE hop_length 1920
+downsampling_ratio: 1920
+max_duration: 40.0
+
+# ── Text encoder ───────────────────────────────────────────────────────────────
+t5_model_path: hf_checkpoints/t5gemma-l-l-ul2-it
+
+# ── Training ───────────────────────────────────────────────────────────────────
+lr: 1.0e-4
+min_lr: 1.0e-5
+lr_warmup_iters: 1000
+lr_decay_iters: 300000
+
+null_scene_prob: 0.10
+null_src_prob: 0.20
+null_traj_prob: 0.20
+null_mono_prob: 0.20
+max_safe_loss: 5.0
+
+batch_size: 256
+max_tokens_per_batch: 8192
+precision: bf16-mixed
+dataloader_timeout: 120
+val_dataloader_timeout: 120
+
+# ── Logging ────────────────────────────────────────────────────────────────────
+log_every_n_steps: 5
+val_check_interval: 2000
+
+# ── Periodic generation eval ──────────────────────────────────────────────────
+enable_eval_callback: true
+eval_every_n_steps: 2000
+eval_n_samples: 10
+eval_batch_size: 4
+eval_num_gen_steps: 20
+eval_cfg_scale: 1.0

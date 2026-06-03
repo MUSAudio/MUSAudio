@@ -1,0 +1,50 @@
+data:
+  audio_channels: 1
+model:
+  targs:
+    block_size: 2048
+    n_layer: 8
+    n_head: 8
+    dim: 512
+    intermediate_size: 1536
+    n_local_heads: -1
+    head_dim: 64
+    rope_base: 10000
+    norm_eps: 1.0e-5
+    dropout_rate: 0.0
+    attn_dropout_rate: 0.0
+    channels_first: true
+  post_module:
+    input_dim: 128
+    window_size: 128
+    causal: true
+    args:
+      block_size: 2048
+      n_layer: 8
+      n_head: 8
+      dim: 512
+      intermediate_size: 1536
+      n_local_heads: -1
+      head_dim: 64
+      rope_base: 10000
+      norm_eps: 1.0e-5
+      dropout_rate: 0.0
+      attn_dropout_rate: 0.0
+      channels_first: true
+  quantizer:
+    input_dim: 1024
+    n_codebooks: 16
+    codebook_size: 1024
+    codebook_dim: 128
+    quantizer_dropout: false
+    downsample_factor: 1
+    semantic_codebook_size: 0
+  dac:
+    encoder_dim: 64
+    encoder_rates: [2, 8, 10, 12]
+    decoder_dim: 1536
+    decoder_rates: [12, 10, 8, 2]
+    sample_rate: 48000
+    causal: true
+    encoder_transformer_layers: 0
+    decoder_transformer_layers: 0

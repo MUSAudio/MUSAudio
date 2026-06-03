@@ -1,0 +1,179 @@
+data:
+  audio_channels: 4
+  filter_min_duration: 0.5
+  foa_index_dirs:
+  - data/private/train_index
+  - data/private/multi_foa
+  - data/private/single_foa
+  foa_jsonl_dirs:
+  - data/private/sphere360_train
+  - data/private/foa_single_output
+  - data/private/foa_multi_output
+  log_dirname: outputs/dacvae_foa_logs
+  num_workers: 16
+  sample_rate: 48000
+  segment_size: 192000
+  use_oss: true
+eval:
+  chunk_seconds: 4.0
+  eval_clips_dir: examples/eval_clips_10s
+  output_sample_rate: 48000
+  pseld_accelerator: cpu
+  pseld_ckpt: hf_checkpoints/optional_pseld/last.ckpt
+  pseld_sed_threshold: 0.5
+model:
+  discriminator:
+    fft_sizes:
+    - 2048
+    - 1024
+    - 512
+    intensity_disc:
+      dilations:
+      - 1
+      - 2
+      - 4
+      enable: true
+      eps: 1.0e-08
+      fft_sizes:
+      - 1024
+      filters: 32
+      filters_scale: 2
+      gate_sensitivity: 100.0
+      hop_size: 256
+      kernel_size:
+      - 3
+      - 9
+      max_filters: 512
+      own_train_steps: 10000
+      start_step: 195000
+      win_length: 1024
+    periods:
+    - 2
+    - 3
+    - 5
+    - 7
+    - 11
+  featloss_weight: 1.0
+  foa_loss:
+    channel_weights:
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0.25
+    direction_loss_config:
+      energy_threshold: 0.0001
+      eps: 1.0e-08
+      fft_size: 1024
+      hop_size: 256
+      loss_type: cosine
+      win_length: 1024
+    direction_loss_rampup_steps: 10000
+    direction_loss_start_step: 10000
+    direction_loss_weight: 0.05
+    enable_channel_loss: true
+    enable_direction_loss: true
+    enable_virtual_loss: true
+    virtual_directions:
+    - - 1.0
+      - 0.0
+      - 0.0
+    - - -1.0
+      - 0.0
+      - 0.0
+    - - 0.0
+      - 1.0
+      - 0.0
+    - - 0.0
+      - -1.0
+      - 0.0
+    - - 0.0
+      - 0.0
+      - 1.0
+    - - 0.0
+      - 0.0
+      - -1.0
+    virtual_loss_weight: 0.5
+  gan_rampup_steps: 10000
+  gan_warmup_steps: 5000
+  genloss_weight: 1.0
+  kl_weight: 1.0e-06
+  mel_loss_fmax:
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  mel_loss_fmin:
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  mel_loss_mag_weight: 0.0
+  mel_loss_n_mel:
+  - 5
+  - 10
+  - 20
+  - 40
+  - 80
+  - 160
+  - 320
+  mel_loss_pow: 1.0
+  mel_loss_win_size:
+  - 32
+  - 64
+  - 128
+  - 256
+  - 512
+  - 1024
+  - 2048
+  melloss_weight: 15
+  mrstft_loss_fft_sizes:
+  - 2048
+  - 1024
+  - 512
+  - 256
+  - 128
+  - 64
+  - 32
+  mrstft_loss_hop_sizes:
+  - 1024
+  - 512
+  - 256
+  - 128
+  - 64
+  - 32
+  - 16
+  mrstft_loss_win_lengths:
+  - 2048
+  - 1024
+  - 512
+  - 256
+  - 128
+  - 64
+  - 32
+  msstft_loss_weight: 10.0
+train:
+  batch_size: 4
+  betas:
+  - 0.5
+  - 0.9
+  demo_interval: 5000
+  disc_learning_rate: 0.0001
+  epochs: 1000
+  eps: 1.0e-09
+  eval_interval: 5000
+  foa_init_strategy: repeat
+  gradient_accumulation_steps: 1
+  learning_rate: 0.0001
+  log_interval: 1
+  max_grad_norm: 1.0
+  pretrained_checkpoint: hf_checkpoints/mono_dacvae/weights.pth
+  save_dir: hf_checkpoints/foa_dacvae
+  save_interval: 5000
+  total_steps: 500000
+  warmup_steps: 4000

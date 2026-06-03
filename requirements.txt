@@ -1,0 +1,8 @@
+torch
+torchaudio
+transformers
+lightning
+einops
+numpy
+PyYAML
+soundfile

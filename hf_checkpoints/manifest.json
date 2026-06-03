@@ -1,0 +1,8 @@
+{
+  "stage2_model/model.ckpt": "Trained MUSAudio multi-source spatial generation checkpoint.",
+  "foa_dacvae/G_240000.pth": "FOA DACVAE checkpoint used to decode generated FOA latents.",
+  "foa_dacvae/config.yaml": "Anonymized FOA DACVAE architecture/configuration file.",
+  "mono_dacvae/weights.pth": "Mono DACVAE checkpoint used to initialize the mono conditioning encoder.",
+  "mono_dacvae/config.yaml": "Mono DACVAE architecture/configuration file, if available.",
+  "t5gemma-l-l-ul2-it/": "Text encoder directory expected by transformers.from_pretrained."
+}
