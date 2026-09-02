@@ -18,12 +18,10 @@ Hugging Face model repository: **TODO: add Hugging Face URL here**
 
 Expected checkpoint layout after download:
 
-- `hf_checkpoints/stage2_model/model.ckpt` — trained MUSAudio stage-2 spatial model.
-- `hf_checkpoints/foa_dacvae/G_240000.pth` — FOA DACVAE decoder checkpoint.
-- `hf_checkpoints/foa_dacvae/config.yaml` — FOA DACVAE config included in this repo.
-- `hf_checkpoints/mono_dacvae/weights.pth` — mono DACVAE checkpoint used for mono conditioning.
-- `hf_checkpoints/mono_dacvae/config.yaml` — mono DACVAE config included in this repo.
-- `hf_checkpoints/t5gemma-l-l-ul2-it/` — T5Gemma text encoder directory.
+- trained MUSAudio spatial model.
+- FOA DACVAE decoder checkpoint.
+- mono DACVAE checkpoint used for mono conditioning.
+- T5Gemma text encoder.
 
 Download the Hugging Face files into `hf_checkpoints/` and preserve the relative paths above, or override paths with CLI flags.
 
